@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131722">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Terminal · Lanzador</title>
+<style>
+  :root { --bg:#131722; --card:#1e222d; --line:#363a45; --fg:#d1d4dc; --dim:#8a8f9d; --accent:#4f8df7; --ok:#26a69a; --bad:#ef5350; --warn:#e0c34a; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f3f4f7; --card:#fff; --line:#d5d8e0; --fg:#1b1e27; --dim:#5d6372; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--fg); font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; display:flex; align-items:center; justify-content:center; padding:16px; }
+  main { width:100%; max-width:440px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 22px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--dim); font-size:14px; margin:0 0 18px; }
+  .status { display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; margin-bottom:16px; }
+  .dot { width:12px; height:12px; border-radius:50%; background:var(--dim); flex:none; }
+  .dot.ok { background:var(--ok); } .dot.busy { background:var(--warn); animation:p 1s infinite alternate; } .dot.bad { background:var(--bad); }
+  @keyframes p { from { opacity:.35 } to { opacity:1 } }
+  button { font:inherit; width:100%; min-height:52px; border-radius:12px; border:0; cursor:pointer; margin:6px 0; padding:10px 14px; }
+  button.main { background:var(--accent); color:#fff; font-weight:700; }
+  button.alt { background:transparent; color:var(--fg); border:1px solid var(--line); }
+  button.danger { background:transparent; color:var(--bad); border:1px solid var(--line); }
+  button:disabled { opacity:.5; cursor:default; }
+  input { font:inherit; width:100%; min-height:48px; padding:8px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  label { display:block; font-size:14px; color:var(--dim); margin:10px 0 6px; }
+  .msg { font-size:14px; color:var(--dim); margin:10px 0 0; }
+  .msg.bad { color:var(--bad); }
+  .row { display:flex; gap:8px; } .row button { margin:6px 0; }
+  ol { padding-left:20px; color:var(--dim); font-size:14px; } a { color:var(--accent); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Terminal</h1>
+  <p class="sub">Enciende tu Codespace y abre la Terminal en un toque.</p>
+
+  <section id="setup" hidden>
+    <ol>
+      <li>En GitHub crea un token con acceso mínimo (ver las instrucciones que te di).</li>
+      <li>Pégalo aquí una sola vez. Se guarda solo en esta tablet.</li>
+    </ol>
+    <label for="tok">Token de GitHub</label>
+    <input id="tok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+    <button id="save" class="main" type="button">Guardar y continuar</button>
+  </section>
+
+  <section id="home" hidden>
+    <div class="status"><span id="dot" class="dot"></span><div><div id="state">Consultando…</div><div id="name" class="sub" style="margin:0"></div></div></div>
+    <button id="go" class="main" type="button" disabled>Encender y abrir</button>
+    <button id="open" class="alt" type="button" hidden>Abrir la Terminal ahora</button>
+    <div class="row"><button id="stop" class="danger" type="button" hidden>Apagar Codespace</button><button id="refresh" class="alt" type="button">Actualizar</button></div>
+    <button id="forget" class="alt" type="button">Cambiar o quitar el token</button>
+  </section>
+
+  <p id="msg" class="msg" role="status"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
